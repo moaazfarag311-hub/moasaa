@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MOASSA - الصفحة الرئيسية</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      /* خلفية أحمر دموي أغمق */
+      background: radial-gradient(circle at top, #3b0408 0%, #1a0103 70%, #0d0001 100%);
+      color: #f8e6e8;
+      min-height: 100vh;
+      padding: 25px 20px 50px;
+    }
+
+    /* الشريط العلوي */
+    .navbar {
+      max-width: 950px;
+      margin: 0 auto 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(58, 6, 10, 0.85);
+      border: 1.5px solid #99000d;
+      border-radius: 14px;
+      padding: 12px 22px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+    }
+
+    .user-welcome {
+      font-size: 1.05rem;
+      color: #ffd6d9;
+    }
+
+    .user-welcome strong {
+      color: #ff4d4d;
+      font-weight: 800;
+    }
+
+    .logout-btn {
+      padding: 8px 18px;
+      border: 1px solid #ff3333;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #b30000, #660000);
+      color: #ffffff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: linear-gradient(135deg, #e60000, #800000);
+      box-shadow: 0 0 12px rgba(255, 51, 51, 0.5);
+    }
+
+    /* الهيدر والعنوان العريض */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .logo-en {
+      font-size: 4.2rem;
+      font-weight: 900;
+      letter-spacing: 14px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ff1e1e, #b30000, #ff4d4d, #8a0000);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 28px rgba(220, 20, 60, 0.5);
+      animation: shine 4s linear infinite;
+    }
+
+    .logo-ar {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #e61923;
+      margin-top: 6px;
+      letter-spacing: 3px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    @keyframes shine {
+      to { background-position: 200% center; }
+    }
+
+    /* الحاوية الرئيسية للمعلومات */
+    .container {
+      max-width: 950px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .section-card {
+      background: rgba(54, 5, 9, 0.88);
+      border: 2px solid #99000d;
+      border-radius: 18px;
+      padding: 32px 28px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 20px rgba(179, 0, 0, 0.25);
+      backdrop-filter: blur(6px);
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #ff3b3b;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1.5px solid rgba(255, 59, 59, 0.3);
+      padding-bottom: 12px;
+    }
+
+    /* لون النص المختار: أبيض لؤلؤي مائل للوردي الدافئ لراحة العين وتباين فخم */
+    .main-text {
+      font-size: 1.25rem;
+      line-height: 2;
+      color: #fce8ea;
+      font-weight: 500;
+    }
+
+    .highlight {
+      color: #ffccd2;
+      font-weight: 800;
+      background: rgba(255, 30, 30, 0.15);
+      padding: 2px 8px;
+      border-radius: 6px;
+      border-bottom: 1.5px solid #ff3333;
+    }
+
+    /* قائمة المميزات والعمليات بعلامة صح */
+    .checklist {
+      list-style: none;
+      margin-top: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .checklist li {
+      background: rgba(32, 2, 5, 0.75);
+      border: 1px solid #80000b;
+      border-radius: 12px;
+      padding: 15px 18px;
+      font-size: 1.15rem;
+      color: #f7d9dc;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .checklist li:hover {
+      transform: translateX(-5px);
+      border-color: #ff3333;
+    }
+
+    /* علامة الصح المتوهجة */
+    .check-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d90429, #800000);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 900;
+      box-shadow: 0 0 12px rgba(255, 30, 30, 0.6);
+      border: 1px solid #ff6666;
+    }
+
+    /* شريط الإحصائيات والعمليات الناجحة */
+    .stats-banner {
+      background: linear-gradient(135deg, rgba(130, 0, 12, 0.65), rgba(45, 3, 7, 0.9));
+      border: 2px solid #cc0011;
+      border-radius: 16px;
+      padding: 25px;
+      text-align: center;
+      box-shadow: 0 0 25px rgba(204, 0, 17, 0.35);
+    }
+
+    .stats-number {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: #ff4d4d;
+      text-shadow: 0 0 15px rgba(255, 77, 77, 0.6);
+      margin-bottom: 8px;
+    }
+
+    .stats-desc {
+      font-size: 1.25rem;
+      color: #ffe6e9;
+      font-weight: 700;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      color: #b3666d;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط علوي يعرض اسم العضو وزر الخروج -->
+  <nav class="navbar">
+    <div class="user-welcome">
+      عضو المؤسسة: <strong id="user-name">زائر</strong>
+    </div>
+    <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+  </nav>
+
+  <!-- عنوان المؤسسة في الأعلى -->
+  <header>
+    <div class="logo-en">M O A S S A</div>
+    <div class="logo-ar">مـؤسـسـة</div>
+  </header>
+
+  <main class="container">
+
+    <!-- قسم أهمية المؤسسة -->
+    <section class="section-card">
+      <h2 class="section-title">أهمية ورسالة المؤسسة</h2>
+      <p class="main-text">
+        أُنشئت <span class="highlight">مؤسسة MOASSA</span> لمضايقة الأشخاص الذين يضايقوننا، 
+        <span class="highlight">ليس بالأفعال ولكن بالكلام</span> والذكاء وسرعة الرد، 
+        لوضع كل شخص عند حده بأسلوب حاسم ومباشر دون تجاوز الحدود.
+      </p>
+      <p class="main-text" style="margin-top: 15px;">
+        نحن هنا نعتمد على التخطيط الدقيق، والتعاون بين أعضاء المؤسسة، وتنفيذ كل خطوة بسرية تامة وكفاءة عالية لضمان تحقيق الهدف المطلوب بدقة.
+      </p>
+    </section>
+
+    <!-- بانر سجل العمليات -->
+    <section class="stats-banner">
+      <div class="stats-number">+10 عمليات ناجحة ✔</div>
+      <div class="stats-desc">
+        لقد تم إلى الآن تفعيل أكثر من 10 عمليات، وكلها تمّت بنجاح تام!
+      </div>
+    </section>
+
+    <!-- قائمة المبادئ وسجل الإنجازات بعلامات الصح -->
+    <section class="section-card">
+      <h2 class="section-title">مبادئ وسجل إنجازات MOASSA</h2>
+      <ul class="checklist">
+        <li>
+          <span class="check-icon">✔</span>
+          <span>الرد بالكلام الحاسم والذكي فقط دون اللجوء لأي أفعال.</span>
+        </li>
+        <li>
+          <span class="check-icon">✔</span>
+          <span>تفعيل أكثر من 10 عمليات ميدانية وإلكترونية بنجاح بنسبة 100%.</span>
+        </li>
+        <li>
+          <span class="check-icon">✔</span>
+          <span>سرية تامة وحماية كاملة لبيانات وأسماء أعضاء المؤسسة.</span>
+        </li>
+        <li>
+          <span class="check-icon">✔</span>
+          <span>جاهزية مستمرة للتعامل مع أي موقف أو مضايقة جديدة فوراً.</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    جميع الحقوق محفوظة لـ M O A S S A - مؤسسة
+  </footer>
+
+  <script>
+    // عرض اسم المستخدم المسجل (Mira أو معاذ)
+    const currentUser = localStorage.getItem('moassaUser');
+    if (!currentUser) {
+      // لو حد فتح الصفحة مباشرة من غير تسجيل دخول يرجعه لصفحة الدخول
+      window.location.href = 'moassa3.html';
+    } else {
+      document.getElementById('user-name').textContent = currentUser;
+    }
+
+    function logout() {
+      localStorage.removeItem('moassaUser');
+      window.location.href = 'moassa3.html';
+    }
+  </script>
+
+</body>
+</html>
